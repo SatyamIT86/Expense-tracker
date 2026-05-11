@@ -1,12 +1,10 @@
 import 'package:expense_manager/models/tag_model.dart';
-import 'package:expense_manager/provider/expense_provider.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
 class AddTagDialog extends StatefulWidget {
   final Function(Tag) onAdd;
 
-  AddTagDialog({required this.onAdd});
+  const AddTagDialog({super.key, required this.onAdd});
 
   @override
   _AddTagDialogState createState() => _AddTagDialogState();
@@ -18,29 +16,37 @@ class _AddTagDialogState extends State<AddTagDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: Text('Add New Tag'),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      title: const Text('New Tag', style: TextStyle(fontWeight: FontWeight.bold)),
       content: TextField(
         controller: _controller,
-        decoration: InputDecoration(labelText: 'Tag Name'),
+        autofocus: true,
+        decoration: InputDecoration(
+          labelText: 'Tag Name',
+          filled: true,
+          fillColor: Colors.grey[100],
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+        ),
       ),
       actions: [
         TextButton(
-          child: Text('Cancel'),
+          child: const Text('Cancel', style: TextStyle(color: Colors.grey)),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        TextButton(
-          child: Text('Add'),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF6366F1),
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          ),
+          child: const Text('Add'),
           onPressed: () {
+            if (_controller.text.isEmpty) return;
             var newTag = Tag(
               id: DateTime.now().toString(),
               name: _controller.text,
             );
             widget.onAdd(newTag);
-            // Update the provider and UI
-            Provider.of<ExpenseProvider>(context, listen: false).addTag(newTag);
-            // Clear the input field for next input
-            _controller.clear();
-
             Navigator.of(context).pop();
           },
         ),

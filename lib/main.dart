@@ -1,5 +1,6 @@
 import 'package:expense_manager/provider/expense_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:localstorage/localstorage.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +10,7 @@ import 'screens/tag_management_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
   await initLocalStorage();
 
   runApp(MyApp(localStorage: localStorage));
